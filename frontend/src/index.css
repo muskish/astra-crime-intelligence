@@ -1,0 +1,137 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- theme tokens (RGB triplets consumed by tailwind.config.js) ---- */
+:root {                       /* DARK (default) */
+  color-scheme: dark;
+  --ink-950: 7 11 20;
+  --ink-900: 11 17 32;
+  --ink-850: 15 23 41;
+  --ink-800: 19 28 48;
+  --ink-700: 28 39 64;
+  --ink-600: 41 54 84;
+  --slate-100: 241 245 249;   /* strongest text (light on dark) */
+  --slate-200: 226 232 240;
+  --slate-300: 203 213 225;
+  --slate-400: 148 163 184;   /* muted */
+  --slate-500: 100 116 139;   /* subtle */
+  --slate-600: 71 85 105;     /* faint */
+  --fg: 255 255 255;          /* headings */
+  --glow-1: 56 189 248;
+  --glow-2: 167 139 250;
+  --glow-a: 0.08;
+  --glow-b: 0.06;
+}
+
+.light {                      /* LIGHT */
+  color-scheme: light;
+  --ink-950: 240 244 249;     /* page background */
+  --ink-900: 255 255 255;     /* sidebar */
+  --ink-850: 255 255 255;     /* cards */
+  --ink-800: 241 245 249;     /* raised surface */
+  --ink-700: 226 232 240;     /* border */
+  --ink-600: 203 213 225;     /* strong border */
+  --slate-100: 15 23 42;      /* strongest text (dark on light) */
+  --slate-200: 30 41 59;
+  --slate-300: 51 65 85;
+  --slate-400: 71 85 105;     /* muted */
+  --slate-500: 100 116 139;   /* subtle */
+  --slate-600: 148 163 184;   /* faint */
+  --fg: 15 23 42;             /* headings */
+  --glow-1: 56 189 248;
+  --glow-2: 129 140 248;
+  --glow-a: 0.10;
+  --glow-b: 0.08;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  @apply bg-ink-950 text-slate-200 font-sans antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 15% -10%, rgb(var(--glow-1) / var(--glow-a)), transparent),
+    radial-gradient(1000px 500px at 100% 0%, rgb(var(--glow-2) / var(--glow-b)), transparent);
+}
+
+/* scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-ink-600 rounded-full;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .card {
+    @apply bg-ink-850/70 border border-ink-700 rounded-2xl backdrop-blur-sm;
+  }
+  .card-pad {
+    @apply p-5;
+  }
+  .stat-label {
+    @apply text-[11px] uppercase tracking-wider text-slate-400 font-medium;
+  }
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-400
+           hover:text-slate-100 hover:bg-ink-700/50 transition-colors;
+  }
+  .nav-item-active {
+    @apply text-white bg-accent/10 border border-accent/30 hover:bg-accent/15;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium
+           bg-ink-700/60 border border-ink-600 text-slate-300;
+  }
+}
+
+/* glyph-free cluster-count labels (DOM markers over the cluster circles) */
+.cluster-count {
+  color: #fff;
+  font: 700 11px/1 Inter, system-ui, sans-serif;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* glyph-free district-name labels — theme-aware: dark text on the light basemap,
+   light text on the dark basemap, with a matching halo (both flip via the tokens). */
+.district-label {
+  color: rgb(var(--slate-200));
+  font: 600 10px/1 Inter, system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 0 4px rgb(var(--ink-950)), 0 0 8px rgb(var(--ink-950)), 0 1px 2px rgb(var(--ink-950) / 0.9);
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.25s ease;
+}
+
+/* MapLibre popup theming (uses tokens -> flips with the theme) */
+.maplibregl-popup-content {
+  @apply bg-ink-800 text-slate-200 border border-ink-600 rounded-xl shadow-2xl text-xs;
+  padding: 10px 12px;
+}
+.maplibregl-popup-tip {
+  border-top-color: rgb(var(--ink-800)) !important;
+  border-bottom-color: rgb(var(--ink-800)) !important;
+}
+.maplibregl-ctrl-group {
+  @apply bg-ink-800 border border-ink-600;
+}

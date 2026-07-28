@@ -1,0 +1,91 @@
+# ============================================================================
+#  KSP Crime Intelligence (Astra) — .gitignore
+#  Rule of thumb: commit source + small metadata; ignore anything generated,
+#  large, secret, or machine-specific. Regeneration commands noted per section.
+# ============================================================================
+
+# ---- Generated data & databases -------------------------------------------
+# regenerate: python data/generator/generate.py --cases 40000 && python data/build_sqlite.py
+data/out/
+data/**/out/
+*.db
+*.sqlite
+*.sqlite3
+# generated-data archives (existing tracked zips stay tracked until git rm --cached)
+data/*.zip
+
+# ---- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+*.so
+.venv/
+venv/
+env/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# ---- ML models, registry, tracking, outputs -------------------------------
+# regenerate: cd backend/ml && python cli.py train-all
+# Keep small text metadata (metadata.json, model_card.md, champion.json,
+# experiments.jsonl) tracked; ignore heavy binaries + generated bulk outputs.
+*.joblib
+*.pkl
+*.onnx
+backend/ml/mlruns/
+backend/appsail_ml/models/nlp_all/
+backend/appsail_ml/models/nlp_all_predictions.csv
+backend/analysis/fidelity_report.json
+
+# ---- Node / frontend ------------------------------------------------------
+node_modules/
+frontend/dist/
+frontend/.vite/
+.vite/
+.eslintcache
+*.tsbuildinfo
+# tsc -b build artifacts emitted next to sources
+frontend/vite.config.js
+frontend/vite.config.d.ts
+
+# ---- Zoho Catalyst deployment ---------------------------------------------
+.catalyst/
+catalyst-cli-token*
+.catalystrc
+**/functions/**/node_modules/
+
+# ---- Env / secrets --------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+secrets.json
+
+# ---- Logs & temp ----------------------------------------------------------
+*.log
+logs/
+tmp/
+.cache/
+
+# ---- OS / editor ----------------------------------------------------------
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# Claude Code / editor tooling (kept out of the repo)
+.claude/
